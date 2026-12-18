@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Bridge Daily</title>
+<style>
+  body { font-family: sans-serif; font-size: 20px; margin: 0; padding: 16px; background: #f4f1ea; color: #222; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 32px; margin: 8px 0; }
+  h2 { font-size: 24px; }
+  button { font-size: 20px; padding: 14px 18px; margin: 6px 4px; border-radius: 10px; border: 2px solid #555; background: #fff; cursor: pointer; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button.big { display: block; width: 100%; font-size: 24px; padding: 18px; background: #ffd75e; border-color: #8a6d00; font-weight: bold; }
+  .hook { font-size: 22px; font-weight: bold; }
+  .ad-placeholder { border: 2px dashed #999; color: #666; text-align: center; padding: 14px; margin: 16px 0; border-radius: 8px; }
+  #car-track { position: relative; height: 56px; background: linear-gradient(#bfe3ff 60%, #8a6d4b 60%); border-radius: 8px; margin: 12px 0; overflow: hidden; }
+  #car { position: absolute; top: 6px; left: 0%; font-size: 34px; }
+  #bays { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .bay { flex: 1 1 30%; min-height: 110px; background: #fff8e1; text-align: center; line-height: 1.35; }
+  .plank { background: #e8f3e8; }
+  .plank.selected { background: #ffd75e; border-color: #8a6d00; }
+  #cost-line { font-size: 22px; font-weight: bold; margin: 10px 0; }
+  #result-line { font-size: 21px; min-height: 30px; margin: 12px 0; }
+  #share-card { border: 3px solid #2e7d32; background: #eaf7ea; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  #month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .month-day { border: 1px solid #bbb; border-radius: 6px; padding: 8px 4px; font-size: 15px; background: #fff; min-height: 34px; }
+  .month-day.crossed { background: #c8e6c9; }
+  .month-day.practice { background: #fff3c4; }
+  .cliffs { display: flex; justify-content: space-between; font-size: 26px; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- HOME SCREEN -->
+  <section id="home-screen">
+    <h1>Tiny Bridge Daily</h1>
+    <p class="hook">Build a tiny bridge in a few planks and watch the little car make it across.</p>
+    <button id="play-today-btn" class="big">Play today's bridge</button>
+    <h2>Practice bridges</h2>
+    <button id="practice-3">Practice — 3 bays</button>
+    <button id="practice-5">Practice — 5 bays</button>
+    <button id="practice-7">Practice — 7 bays</button>
+    <p>
+      <button id="month-btn">Month view</button>
+      <button id="help-btn">How to play</button>
+    </p>
+    <div class="ad-placeholder">Ad placeholder — Google AdMob at store stage</div>
+    <button id="remove-ads-btn">Remove ads — $4.99, coming later</button>
+  </section>
+
+  <!-- BRIDGE SCREEN -->
+  <section id="bridge-screen" style="display:none">
+    <h2 id="bridge-title">Today's bridge</h2>
+    <div class="cliffs"><span>🪨 cliff</span><span>cliff 🪨</span></div>
+    <div id="car-track"><div id="car">🚗</div></div>
+    <div id="bays"></div>
+    <p id="cost-line">Cost so far: 0 coins · Budget: 0 coins</p>
+    <h3>Plank tray — tap a plank, then tap an empty bay</h3>
+    <div id="tray"></div>
+    <button id="test-btn" class="big" disabled>Test — roll the car</button>
+    <p>
+      <button id="hint-btn">Hint (2 left)</button>
+      <button id="bridge-home-btn">Back to home</button>
+    </p>
+    <p id="result-line"></p>
+    <div id="share-card" style="display:none">
+      <h3>Your crossing card</h3>
+      <p id="share-text"></p>
+      <p id="share-numbers"></p>
+      <button id="share-btn" class="big">Share your crossing card</button>
+      <button id="tomorrow-btn">See tomorrow's bridge</button>
+    </div>
+  </section>
+
+  <!-- MONTH SCREEN -->
+  <section id="month-screen" style="display:none">
+    <h2 id="month-title">Month</h2>
+    <div id="month-grid"></div>
+    <p>✓ crossed = you crossed that day's bridge. · practice = practice wins only.</p>
+    <button id="month-home-btn">Back to home</button>
+  </section>
+
+  <!-- HELP SCREEN -->
+  <section id="help-screen" style="display:none">
+    <h2>How to play</h2>
+    <p>Hook (3 seconds): Build a tiny bridge in a few planks and watch the little car make it across.</p>
+    <p>Share text: My tiny bridge held! The little car crossed in Tiny Bridge Daily for 42 coins.</p>
+    <p>The Itch: nervous hope at the moment the little car rolls onto a bridge you built yourself.</p>
+    <p>Core action: tap a plank, then tap a bay to place it in 2 taps.</p>
+    <p>Next step: the big button is Share your crossing card and see tomorrow's bridge.</p>
+    <p>A little car waits on the left cliff. The gap is split into bays, and each bay shows the load it must hold as a plain number. Tap a plank in the tray, then tap a bay to place it. Tap a placed plank to return it to the tray. When every bay is filled, tap Test. A bay holds if its plank's strength is equal to or above the bay's load. If a bay is too weak, the car stops safely before it and the game names the bay. The car only wins if the total cost also fits the coin budget. You get 2 free hints each day — hints are never sold. One bridge a day, then the day ends. No timer, no lives, no sound.</p>
+    <button id="help-home-btn">Back to home</button>
+  </section>
+
+</main>
+<script src="game.js"></script>
+</body>
+</html>
